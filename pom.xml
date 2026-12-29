@@ -10,7 +10,7 @@
     <groupId>io.learn.mongo</groupId>
     <artifactId>mongo-learning</artifactId>
     <version>0.1.0</version>
-    <description>Small MongoDB examples modeled on fxconnect's fx-settings</description>
+    <description>Small MongoDB examples modeled on MainFX fx-settings</description>
     <properties>
         <java.version>25</java.version>
         <shedlock.version>6.3.1</shedlock.version>

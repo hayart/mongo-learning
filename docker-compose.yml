@@ -1,5 +1,5 @@
 # Single-node MongoDB *replica set*. A replica set is required for multi-document transactions
-# (fxconnect runs a 2-node set called mongo_rs). Host port 27020 avoids fxconnect's 27017/27018.
+# (fxmain runs a 2-node set called mongo_rs). Host port 27020 avoids fxmain's 27017/27018.
 services:
   mongo:
     image: mongo:7

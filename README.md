@@ -1,6 +1,6 @@
 # mongo-learning
 
-One small Spring Boot service for learning MongoDB, modeled on how `fxconnect` uses it in `fx-settings`
+One small Spring Boot service for learning MongoDB, modeled on how `fxmain` uses it in `fx-settings`
 (and a little of `fx-polygon`). It is intentionally simple: 2 business collections + an outbox.
 
 ## What is MongoDB, in 5 lines
@@ -11,9 +11,9 @@ One small Spring Boot service for learning MongoDB, modeled on how `fxconnect` u
 - You find documents with a **query** (`{status: 2, segment: "RETAIL"}`); **indexes** make queries fast.
 - A **replica set** is a group of copies of the data. It is required for **transactions**.
 
-## Map to fxconnect
+## Map to fxmain
 
-| Here | In fxconnect (`fx-settings`) | Idea |
+| Here | In fxmain (`fx-settings`) | Idea |
 |---|---|---|
 | `SpreadHeader`, `SpreadDetail` | `SpreadMatrixHeader`, `SpreadMatrixDetail` | two collections linked by `headerId` |
 | `@CompoundIndex` on the header | `idx_active_target_lookup` | index that matches a common query |
@@ -125,7 +125,7 @@ Testcontainers starts a throw-away MongoDB replica set and removes it after the 
 | `OutboxPollerTest` | send, retry with backoff `2^n * 5s`, `FAILED` after max retries, recovery |
 | `SchedulerLockTest` | expired headers closed; the second instance cannot take a held lock |
 
-Each test has a comment with the matching `mongosh` command or fxconnect class.
+Each test has a comment with the matching `mongosh` command or fxmain class.
 
 ## Good to know
 
