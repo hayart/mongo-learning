@@ -1,0 +1,19 @@
+server:
+  port: 8083
+
+spring:
+  config:
+    import: "optional:file:./.env[.properties]"
+  application:
+    name: mongo-learning
+  data:
+    mongodb:
+      uri: ${MONGO_URI}
+      # Off by default in Spring Data 3. fx-settings turns it on too, so @Indexed / @CompoundIndex are created.
+      auto-index-creation: true
+
+demo:
+  scheduling:
+    enabled: true
+  outbox:
+    max-retries: 5

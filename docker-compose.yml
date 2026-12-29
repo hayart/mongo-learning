@@ -1,0 +1,29 @@
+# Single-node MongoDB *replica set*. A replica set is required for multi-document transactions
+# (fxconnect runs a 2-node set called mongo_rs). Host port 27020 avoids fxconnect's 27017/27018.
+services:
+  mongo:
+    image: mongo:7
+    container_name: learn-mongo
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "27020:27017"
+    healthcheck:
+      # first run: rs.status() fails -> initiate the set; later runs: just check status
+      test: mongosh --quiet --eval "try { rs.status().ok } catch (e) { rs.initiate({_id:'rs0',members:[{_id:0,host:'localhost:27017'}]}).ok }"
+      interval: 5s
+      timeout: 10s
+      retries: 20
+
+  # Web client to look at the data: http://localhost:8084  (local learning only: no login, do not expose)
+  mongo-express:
+    image: mongo-express:1.0.2-20-alpine3.19
+    container_name: learn-mongo-express
+    depends_on:
+      mongo:
+        condition: service_healthy
+    ports:
+      - "8084:8081"
+    environment:
+      # directConnection=true for the same reason as in .env: the replica-set member address is "localhost"
+      ME_CONFIG_MONGODB_URL: mongodb://mongo:27017/?directConnection=true
+      ME_CONFIG_BASICAUTH: "false"
